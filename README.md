@@ -10,14 +10,14 @@ These skills help Claude Code, Codex, and other coding agents. They are intentio
 
 | Skill | What It Does | Use When |
 |-------|-------------|----------|
-| [`prune-claude`](skills/prune-claude/SKILL.md) | Prunes Claude memory, `MEMORY.md`, `CLAUDE.md`, and `.claude/rules` guidance, checking commands, paths, and packages against the repo | `CLAUDE.md` is too long, or Claude project memory has stale tasks, duplicated rules, or outdated instructions |
+| [`prune-claude`](skills/prune-claude/SKILL.md) | Prunes Claude memory, `MEMORY.md`, `CLAUDE.md`, and `.claude/rules` guidance, verifying commands, paths, and packages against the repo | `CLAUDE.md` is too long, or Claude project memory has stale tasks, duplicated rules, or outdated instructions |
 | [`prune-codex`](skills/prune-codex/SKILL.md) | Prunes Codex context, `AGENTS.md`, and repo-local `.codex` guidance | Codex instructions need to be slimmer, current, and scoped correctly |
 
 ## Why Prune Skills Exist
 
 Claude and Codex load their instruction files automatically, but they do not know when an old project note, completed task, or duplicated rule has become obsolete. Pruning is an intentional maintenance pass that keeps persistent context accurate before it influences future sessions.
 
-Both skills verify staleness against the repository with a read-only script (missing paths, scripts, and packages, duplicate lines, git state) and show every proposed removal for approval before writing anything.
+Both skills check staleness against the repository (do the commands, paths, and packages still exist?) and show every proposed removal for approval before writing anything. `prune-claude` also uses Claude Code's own `/doctor` prompt-audit when it is available.
 
 Anthropic recommends periodically reviewing Claude memory: <https://code.claude.com/docs/en/memory>
 
@@ -88,7 +88,7 @@ skills/
     SKILL.md
 ```
 
-A skill may also include `scripts/` (helpers, each with a `self-test.sh` that runs on throwaway fixtures) and `references/` (background loaded only when needed).
+A skill may also include `references/` (background and test scenarios, loaded only when needed) and `scripts/` for deterministic helpers.
 
 Each `SKILL.md` contains frontmatter for discovery plus a short workflow the agent follows when the skill triggers. This repository favors process over prose: skills should name target files, define the pruning workflow, include guardrails, and require a short summary of what changed.
 
@@ -101,11 +101,10 @@ agent-skills/
 +-- skills/
 |   +-- prune-claude/
 |   |   +-- SKILL.md
-|   |   +-- scripts/        # check-stale.sh, self-test.sh
-|   |   +-- references/     # memory-locations.md
+|   |   +-- references/     # memory-locations.md, test-scenarios.md
 |   +-- prune-codex/
 |       +-- SKILL.md
-|       +-- scripts/        # check-stale.sh, self-test.sh
+|       +-- references/     # test-scenarios.md
 +-- docs/
 |   +-- skill-anatomy.md
 +-- AGENTS.md

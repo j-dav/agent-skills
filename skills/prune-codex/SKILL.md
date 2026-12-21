@@ -26,20 +26,22 @@ Inspect these files when they exist and are relevant:
 
 ## Workflow
 
-1. Run the grounding check from the project directory (`<skill-dir>` is the folder containing this SKILL.md):
-   ```bash
-   bash <skill-dir>/scripts/check-stale.sh [--project DIR] [--against OTHER_AGENT_FILE]...
-   ```
-   It prints tab-separated `KIND  FILE  LINE  DETAIL` lines: missing paths, scripts, make targets, and packages; duplicate lines; and each file's git state. Treat findings as leads and confirm each before proposing a removal.
+1. Ground the files in the repo. Verify every concrete claim you plan to remove or keep, and quote the evidence:
+   - Commands and scripts exist (`npm run <name>` in `package.json`, `make <target>` in the Makefile, referenced shell scripts).
+   - File and directory paths exist.
+   - Package, tool, and service names are still in the manifests or config.
+   - Notes about finished work are actually finished (check the code or git history).
+
+   A check that fails is a lead, not proof: a command may run from another directory, or a path may be generated at build time.
 2. Read the nearest applicable `AGENTS.md` files before editing Codex context, and inspect `.codex` files or directories if present.
-3. Identify entries for completed tasks, resolved bugs, stale one-off decisions, guidance that no longer applies, and anything the script flagged as pointing at something that no longer exists.
+3. Identify entries for completed tasks, resolved bugs, stale one-off decisions, guidance that no longer applies, and anything step 1 showed points at something that no longer exists.
 4. Plan to merge duplicate or overlapping rules into one concise instruction.
 5. Plan to delete repo-local Codex guidance files only when their content is fully obsolete or duplicated elsewhere.
 6. Keep instructions that explain repository-specific commands, permissions, sandbox behavior, workflows, or agent expectations.
 7. **Ask for approval.** Show, per file, each proposed removal, merge, and rewrite with its reason or evidence (for example "`npm run lint:fix`: no such script in package.json"). List the load-bearing rules you are keeping. Stop and wait for a yes. Accept partial approval per file.
-8. If a file is not `tracked-clean` in the script's `GIT` lines (no repo, untracked, ignored, outside the repo, or uncommitted changes), tell the user and suggest a backup before they approve. Global Codex files usually sit outside the repo, so say so.
+8. Check whether each file is under git and unmodified (`git ls-files --error-unmatch <file>` and `git status --short <file>`). If not (no repo, untracked, ignored, outside the repo, or uncommitted changes), tell the user and suggest a backup before they approve. Global Codex files usually sit outside the repo, so say so.
 9. Apply only the approved changes, rewriting surviving guidance so it is shorter, direct, and specific to Codex or repo contributors.
-10. Re-run the script and report any remaining findings.
+10. Re-check the result against the evidence from step 1 and report anything left over.
 
 ## Guardrails
 
@@ -52,10 +54,10 @@ Inspect these files when they exist and are relevant:
 
 ## Usage
 
-- "Slim down our AGENTS.md": run the check, propose cuts, wait for approval.
-- "Audit my Codex guidance": run the check and report findings only; make no edits.
+- "Slim down our AGENTS.md": ground the file, propose cuts, wait for approval.
+- "Audit my Codex guidance": ground the files and report findings only; make no edits.
 
-To smoke-test the script on a throwaway fixture: `bash <skill-dir>/scripts/self-test.sh`.
+For a fixture that exercises the whole workflow, see [references/test-scenarios.md](references/test-scenarios.md).
 
 ## Present Results
 
@@ -68,5 +70,5 @@ Before approval, the proposal from step 7. After applying, briefly summarize:
 
 ## Troubleshooting
 
-- `MISSING_*` findings are heuristics. A command may run from another directory or a path may be generated at build time; verify before removing.
-- Pass other agents' instruction files with `--against` to find rules duplicated there. They are never analyzed or edited.
+- A failed existence check is a lead, not proof. Verify before removing.
+- Compare against other agents' instruction files only as read-only sources of truth; never edit them.
