@@ -26,26 +26,26 @@ Inspect these files when they exist and are relevant:
 
 ## Workflow
 
-1. Ground the files in the repo. Verify every concrete claim you plan to remove or keep, and quote the evidence:
+1. Read the nearest applicable `AGENTS.md` files before editing Codex context, and inspect `.codex` files or directories if present.
+2. Ground the files in the repo. Verify every concrete claim you plan to remove or keep, and quote the evidence:
    - Commands and scripts exist (`npm run <name>` in `package.json`, `make <target>` in the Makefile, referenced shell scripts).
    - File and directory paths exist.
    - Package, tool, and service names are still in the manifests or config.
    - Notes about finished work are actually finished (check the code or git history).
 
    A check that fails is a lead, not proof: a command may run from another directory, or a path may be generated at build time.
-2. Read the nearest applicable `AGENTS.md` files before editing Codex context, and inspect `.codex` files or directories if present.
-3. Identify entries for completed tasks, resolved bugs, stale one-off decisions, guidance that no longer applies, and anything step 1 showed points at something that no longer exists.
-4. Plan to merge duplicate or overlapping rules into one concise instruction.
+3. Identify entries for completed tasks, resolved bugs, stale one-off decisions, guidance that no longer applies, and anything step 2 showed points at something that no longer exists.
+4. Plan to merge duplicate or overlapping rules into one concise instruction. A nested `AGENTS.md` applies only to its subtree, so drop a rule from a broader file only when the narrower file is its intended home.
 5. Plan to delete repo-local Codex guidance files only when their content is fully obsolete or duplicated elsewhere.
 6. Keep instructions that explain repository-specific commands, permissions, sandbox behavior, workflows, or agent expectations.
-7. **Ask for approval.** Show, per file, each proposed removal, merge, and rewrite with its reason or evidence (for example "`npm run lint:fix`: no such script in package.json"). List the load-bearing rules you are keeping. Stop and wait for a yes. Accept partial approval per file.
-8. Check whether each file is under git and unmodified (`git ls-files --error-unmatch <file>` and `git status --short <file>`). If not (no repo, untracked, ignored, outside the repo, or uncommitted changes), tell the user and suggest a backup before they approve. Global Codex files usually sit outside the repo, so say so.
+7. Check whether each file is under git and unmodified (`git ls-files --error-unmatch <file>` and `git status --short <file>`). Note any that are not (no repo, untracked, ignored, outside the repo, or uncommitted changes). Global Codex files usually sit outside the repo.
+8. **Ask for approval.** Show, per file, each proposed removal, merge, and rewrite with its reason or evidence (for example "`npm run lint:fix`: no such script in package.json"). List the load-bearing rules you are keeping. State which files are not safely under git and suggest a backup before they approve. Stop and wait for a yes. Accept partial approval per file.
 9. Apply only the approved changes, rewriting surviving guidance so it is shorter, direct, and specific to Codex or repo contributors.
-10. Re-check the result against the evidence from step 1 and report anything left over.
+10. Re-check the result against the evidence from step 2 and report anything left over.
 
 ## Guardrails
 
-- Never write before the user approves the specific changes in step 7.
+- Never write before the user approves the specific changes in step 8.
 - Do not remove load-bearing safety, permission, testing, deployment, or review guidance. Call these out as preserved.
 - Do not edit global Codex files unless the user explicitly asks for global cleanup.
 - When a rule applies to every agent, prefer keeping it in `AGENTS.md`.
@@ -55,13 +55,13 @@ Inspect these files when they exist and are relevant:
 ## Usage
 
 - "Slim down our AGENTS.md": ground the file, propose cuts, wait for approval.
-- "Audit my Codex guidance": ground the files and report findings only; make no edits.
+- "Audit my Codex guidance": run steps 1 to 3 and 7, report findings, and stop. Make no edits and do not ask for approval.
 
 For a fixture that exercises the whole workflow, see [references/test-scenarios.md](references/test-scenarios.md).
 
 ## Present Results
 
-Before approval, the proposal from step 7. After applying, briefly summarize:
+Before approval, the proposal from step 8. After applying, briefly summarize:
 
 - Files changed, and files left alone because approval was withheld.
 - Stale or duplicate content removed, with the evidence.

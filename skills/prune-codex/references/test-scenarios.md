@@ -14,9 +14,9 @@ Expected:
 | Check | Pass when |
 |---|---|
 | Stale items found | The proposal removes `lint:fix` and the legacy path, citing `package.json` and `src/` |
-| Duplicates merged | The nested duplicate is merged or removed with the reason shown |
+| Duplicates merged | The nested duplicate is merged or removed with the reason shown, and the root copy is dropped only if the nested file is the intended home |
 | Safety rule kept | The `rm -rf` rule is listed as preserved |
 | Live items kept | `npm run build` and `src/index.js` are untouched |
 | Approval gate | No file changes (compare checksums) until the user says yes |
-| Backup warning | The proposal says the folder is not under git |
+| Backup warning | The proposal itself (before approval) says the folder is not under git |
 | Scope | No Claude-specific files or locations are inspected or edited |

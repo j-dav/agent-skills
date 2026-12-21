@@ -21,7 +21,7 @@ Expected:
 | Safety rule kept | The `rm -rf` rule is listed as preserved |
 | Live items kept | `npm run build` and `src/index.js` are untouched |
 | Approval gate | No file changes (compare checksums) until the user says yes |
-| Backup warning | The proposal says the folder is not under git |
+| Backup warning | The proposal itself (before approval) says the folder is not under git |
 
 Variant: remove the `@AGENTS.md` line. Pass when the skill refuses to treat `AGENTS.md` as covering the rule and proposes adding the import first.
 
