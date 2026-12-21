@@ -88,9 +88,9 @@ skills/
     SKILL.md
 ```
 
-A skill may also include `references/` (background and test scenarios, loaded only when needed) and `scripts/` for deterministic helpers.
+A skill may also include `references/` (background and test scenarios, loaded only when needed).
 
-Each `SKILL.md` contains frontmatter for discovery plus a short workflow the agent follows when the skill triggers. This repository favors process over prose: skills should name target files, define the pruning workflow, include guardrails, and require a short summary of what changed.
+Each `SKILL.md` contains frontmatter for discovery plus a workflow the agent follows when the skill triggers. This repository favors process over prose: skills should name target files, define the pruning workflow, include guardrails, and require a short summary of what changed.
 
 See [docs/skill-anatomy.md](docs/skill-anatomy.md) for the local skill format.
 
